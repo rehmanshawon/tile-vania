@@ -24,12 +24,22 @@ public class LevelExit : MonoBehaviour
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         int nextSceneIndex = currentSceneIndex + 1;
 
-        if(nextSceneIndex == SceneManager.sceneCountInBuildSettings)
+        if (nextSceneIndex >= SceneManager.sceneCountInBuildSettings)
         {
+            GameSession session = FindAnyObjectByType<GameSession>();
+            if (session != null)
+            {
+                session.ShowVictoryScreen();
+                yield break;
+            }
             nextSceneIndex = 0;
         }
 
-        FindObjectOfType<ScenePersist>().ResetScenePersist();
+        ScenePersist persist = FindAnyObjectByType<ScenePersist>();
+        if (persist != null)
+        {
+            persist.ResetScenePersist();
+        }
         SceneManager.LoadScene(nextSceneIndex);
     }
 }

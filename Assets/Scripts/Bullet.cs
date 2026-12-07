@@ -13,14 +13,14 @@ public class Bullet : MonoBehaviour
     void Start()
     {
         myRigidBody = GetComponent<Rigidbody2D>();
-        player = FindObjectOfType<PlayerMovement>();
-        xSpeed = player.transform.localScale.x * bulletSpeed;
+        player = FindAnyObjectByType<PlayerMovement>();
+        xSpeed = player != null ? player.transform.localScale.x * bulletSpeed : bulletSpeed;
     }
 
    
     void Update()
     {
-        myRigidBody.velocity = new Vector2(xSpeed, 0f);
+        myRigidBody.linearVelocity = new Vector2(xSpeed, 0f);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

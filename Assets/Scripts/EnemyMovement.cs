@@ -18,7 +18,7 @@ public class EnemyMovement : MonoBehaviour
     
     void Update()
     {
-        myRigidBody.velocity = new Vector2(moveSpeed, 0f);
+        myRigidBody.linearVelocity = new Vector2(moveSpeed, 0f);
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -29,6 +29,6 @@ public class EnemyMovement : MonoBehaviour
 
     void FlipEnemyFacing()
     {
-        transform.localScale = new Vector2(-(Mathf.Sign(myRigidBody.velocity.x)), 1f);
+        transform.localScale = new Vector2(-(Mathf.Sign(myRigidBody.linearVelocity.x)), 1f);
     }
 }
